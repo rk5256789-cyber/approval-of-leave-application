@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Leave Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Leave Management Portal</h2>
+
+    <!-- Login Section -->
+    <div id="loginSection">
+        <label>Login As</label>
+        <select id="role">
+            <option value="">Select Role</option>
+            <option value="student">Student</option>
+            <option value="mentor">Mentor</option>
+            <option value="warden">Warden</option>
+        </select>
+
+        <label>User ID</label>
+        <input type="text" id="userId">
+
+        <label>Password</label>
+        <input type="password" id="password">
+
+        <button onclick="login()">Login</button>
+    </div>
+
+    <!-- Student Leave Form -->
+    <div id="studentSection" class="hidden">
+        <h3>Student Leave Application</h3>
+
+        <input type="text" id="name" placeholder="Student Name">
+        <input type="text" id="studentNumber" placeholder="Student Phone Number">
+        <input type="text" id="parentNumber" placeholder="Parent Phone Number">
+        <input type="number" id="attendance" placeholder="Attendance %">
+        <input type="date" id="leaveDate">
+        <input type="number" id="leaveDays" placeholder="Number of Leave Days">
+        <textarea id="reason" placeholder="Reason for Leave"></textarea>
+
+        <button onclick="submitLeave()">Submit Leave</button>
+    </div>
+
+    <!-- Mentor Section -->
+    <div id="mentorSection" class="hidden">
+        <h3>Mentor Approval</h3>
+        <button onclick="mentorApprove()">Approve & Contact Parent</button>
+        <button onclick="reject()">Reject</button>
+    </div>
+
+    <!-- Warden Section -->
+    <div id="wardenSection" class="hidden">
+        <h3>Warden Approval</h3>
+        <button onclick="wardenApprove()">Final Approve</button>
+        <button onclick="reject()">Reject</button>
+    </div>
+
+    <p id="result"></p>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
